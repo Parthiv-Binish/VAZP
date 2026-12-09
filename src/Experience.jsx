@@ -23,7 +23,7 @@ function PhoneFrame({ title, subtitle, children, tone="light", onReset }) {
     <div className="vx-device-label"><span className="vx-device-dot"/><div><b>{title}</b><small>{subtitle}</small></div><button onClick={onReset} aria-label={"Restart "+title}><RotateCcw size={14}/></button></div>
     <div className={"vx-device "+tone}>
       <div className="vx-island"/>
-      <div className="vx-status"><span>9:41</span><span>●●●  ▰</span></div>
+      <div className="vx-status-pill"><span>9:41</span><span>●●●  ▰</span></div>
       <div className="vx-screen">{children}</div>
       <div className="vx-home-indicator"><i/></div>
     </div>
@@ -58,7 +58,7 @@ function CustomerPhone() {
     {page==="delivered"&&<div className="vx-pad vx-center"><div className="vx-success"><CheckCircle2 size={40}/></div><small className="vx-kicker">DELIVERED SUCCESSFULLY</small><h2>That's local love,<br/>right at your door.</h2><p>Your VAZP order has been delivered. We hope you enjoy every bit of it.</p><div className="vx-delivery-proof"><img src={img("photo-1604719312566-8912e9c8a213",160)}/><span><b>Order VZP-240819</b><small>Delivered · All shop items</small></span><BadgeCheck size={19}/></div><button className="vx-primary" onClick={()=>setPage("refund")}>Need help with this order? <ArrowRight size={15}/></button><button className="vx-textbtn" onClick={()=>setPage("home")}>Back to home</button></div>}
     {page==="refund"&&<>{top("Returns & refunds")}<div className="vx-pad"><div className="vx-refund-head"><RotateCcw size={24}/><h2>Let's make it right.</h2><p>Choose an issue. We'll help you with the next steps.</p></div>{["Item missing","Wrong item delivered","Damaged item","Quality issue","Order not delivered"].map(x=><button className={"vx-issue "+(refund===x?"chosen":"")} key={x} onClick={()=>setRefund(x)}>{x}<span>{refund===x?"●":"○"}</span></button>)}<label className="vx-label">REFUND PREFERENCE</label><div className="vx-payment chosen"><Wallet size={16}/>Original payment method<CheckCircle2 size={16}/></div><button className="vx-primary" onClick={()=>setPage("refunddone")} disabled={!refund}>Submit request <ArrowRight size={15}/></button></div></>}
     {page==="refunddone"&&<div className="vx-pad vx-center"><div className="vx-success"><CheckCircle2 size={40}/></div><small className="vx-kicker">REQUEST REGISTERED</small><h2>We've got<br/>your request.</h2><p>Request RFD-1042 is now under review. We'll keep you updated.</p><div className="vx-refund-status"><b>Refund status</b><div><i/> Request received</div><div><i/> Shop review pending</div><div><i/> Refund decision pending</div></div><button className="vx-primary" onClick={()=>setPage("home")}>Back to VAZP <ArrowRight size={15}/></button></div>}
-    {page==="orders"&&<>{top("My orders")}<div className="vx-pad"><div className="vx-order-card"><b>VZP-240819</b><span className="vx-status">Delivered</span><small>Multiple local shops · Today</small><strong>{money(total+grouped.length*25+5)}</strong><button onClick={()=>setPage("tracking")}>View order <ArrowRight size={13}/></button></div><div className="vx-order-card"><b>VZP-240612</b><span className="vx-status muted">Refund completed</span><small>Daily Fresh Mart · 12 Jun</small><strong>₹340</strong><button onClick={()=>setPage("refunddone")}>View refund <ArrowRight size={13}/></button></div></div></>}
+    {page==="orders"&&<>{top("My orders")}<div className="vx-pad"><div className="vx-order-card"><b>VZP-240819</b><span className="vx-status">Delivered</span><small>Multiple local shops · Today</small><strong>{money(total+grouped.length*25+5)}</strong><button onClick={()=>setPage("tracking")}>View order <ArrowRight size={13}/></button></div><div className="vx-order-card"><b>VZP-240612</b><span className="vx-status-pill muted">Refund completed</span><small>Daily Fresh Mart · 12 Jun</small><strong>₹340</strong><button onClick={()=>setPage("refunddone")}>View refund <ArrowRight size={13}/></button></div></div></>}
   </PhoneFrame>;
 }
 
@@ -96,7 +96,7 @@ export default function AppShowcase() {
   const tabs=[["Customer",ShoppingBag],["Delivery partner",Bike],["Shop partner",Store]];
   return <section className="vx-showcase" id="app-experience">
     <div className="vx-showcase-head"><span className="vx-eyebrow">THE VAZP APP EXPERIENCE</span><h2>Three apps. One connected<br/><em>local-commerce network.</em></h2><p>Open each app and walk through the real-world journey — from sign-in and multi-shop checkout to delivery handover and refunds.</p></div>
-    <div className="vx-role-switch">{tabs.map(([name,Icon])=><button key={name} className={active===name?"active":""} onClick={()=>setActive(name)}><Icon size={16}/>{name}</button>)}</div>
+    <div className="vx-role-switch">{tabs.map(([name,Icon])=><button key={name} className={active===name?"active":""} aria-pressed={active===name} onClick={()=>setActive(name)}><Icon size={16}/>{name}</button>)}</div>
     <div className="vx-phone-stage">
       <div className="vx-side-note left"><span>01</span><b>Discover & order</b><small>One cart across multiple local shops.</small></div>
       <div className="vx-phones">
