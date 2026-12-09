@@ -1,283 +1,114 @@
 import React, { useState } from "react";
-import { motion, useReducedMotion } from "motion/react";
-import {
-  ArrowRight, ArrowUpRight, Menu, X, ShoppingBag, Store, Bike, Package,
-  Search, MapPin, Check, ChevronDown, MoveUpRight
-} from "lucide-react";
-import keralaDistricts from "./assets/kerala-districts.svg";
+import { ArrowDownRight, ArrowRight, ArrowUpRight, Bike, Check, ChevronDown, CircleHelp, MapPin, Menu, Package, Search, ShoppingBag, Store, X } from "lucide-react";
 import AppShowcase from "./Experience.jsx";
+import keralaMap from "./assets/kerala-districts.svg";
 
-const audience = [
-  {
-    number: "01", name: "Customers", eyebrow: "DISCOVER LOCAL",
-    title: "The shops you need, closer than you think.",
-    copy: "Find neighbourhood stores, explore what they offer and place local orders from one convenient experience.",
-    Icon: ShoppingBag,
-    image: "https://images.pexels.com/photos/32877184/pexels-photo-32877184.jpeg?auto=compress&cs=tinysrgb&w=1100",
-    imageAlt: "Fresh produce arranged at a neighbourhood grocery shop"
-  },
-  {
-    number: "02", name: "Retailers", eyebrow: "RUN YOUR SHOP",
-    title: "Bring everyday shopkeeping into one place.",
-    copy: "A planned set of tools for products, inventory, orders, billing and a clearer view of day-to-day retail.",
-    Icon: Store,
-    image: "https://images.pexels.com/photos/35704478/pexels-photo-35704478.jpeg?auto=compress&cs=tinysrgb&w=1100",
-    imageAlt: "Shelves inside a local retail store"
-  },
-  {
-    number: "03", name: "Delivery partners", eyebrow: "MOVE LOCAL",
-    title: "Make neighbourhood journeys count.",
-    copy: "Connect with local delivery requests, navigate familiar streets and keep work details together.",
-    Icon: Bike,
-    image: "https://images.pexels.com/photos/7363061/pexels-photo-7363061.jpeg?auto=compress&cs=tinysrgb&w=1100",
-    imageAlt: "Delivery rider travelling through a city street"
-  },
-  {
-    number: "04", name: "Wholesalers", eyebrow: "SUPPLY THE NETWORK",
-    title: "Connect local retailers with the supply behind them.",
-    copy: "Help shops discover suppliers, request quotations and plan replenishment through a connected wholesale network.",
-    Icon: Package,
-    image: "https://images.pexels.com/photos/32851822/pexels-photo-32851822.jpeg?auto=compress&cs=tinysrgb&w=1100",
-    imageAlt: "Organised wholesale warehouse inventory"
-  }
+const roles = [
+  { id: "customer", number: "01", name: "For customers", title: "Your local favourites, easier to find.", copy: "Discover neighbourhood shops, browse what is available and place an order with the people around you.", action: "Explore the customer experience", Icon: ShoppingBag, image: "https://images.pexels.com/photos/32877184/pexels-photo-32877184.jpeg?auto=compress&cs=tinysrgb&w=1200" },
+  { id: "retailer", number: "02", name: "For retailers", title: "Run the shop. Not the paperwork.", copy: "Bring products, stock, orders and everyday shop operations into a clearer digital workflow.", action: "See the retailer tools", Icon: Store, image: "https://images.pexels.com/photos/35704478/pexels-photo-35704478.jpeg?auto=compress&cs=tinysrgb&w=1200" },
+  { id: "delivery", number: "03", name: "For delivery partners", title: "Make every neighbourhood run count.", copy: "A planned delivery workflow that brings local requests, pickup details and drop-offs into one place.", action: "See the delivery journey", Icon: Bike, image: "https://images.pexels.com/photos/7363061/pexels-photo-7363061.jpeg?auto=compress&cs=tinysrgb&w=1200" },
+  { id: "wholesale", number: "04", name: "For wholesalers", title: "Keep local shelves connected to supply.", copy: "Help retailers discover suppliers, request quotations and plan replenishment through a connected B2B flow.", action: "Explore wholesale", Icon: Package, image: "https://images.pexels.com/photos/32851822/pexels-photo-32851822.jpeg?auto=compress&cs=tinysrgb&w=1200" }
 ];
 
-const faqs = [
-  ["What is VAZP?", "VAZP is a local-commerce platform being developed to connect customers, neighbourhood retailers, delivery partners and wholesalers."],
-  ["Who is VAZP designed for?", "The network is designed for people who shop locally, independent retailers, delivery partners and wholesalers who supply local stores."],
-  ["What can customers do through VAZP?", "The planned customer experience focuses on discovering nearby shops, browsing their products, placing local orders and following the fulfilment journey."],
-  ["What tools are planned for retailers?", "The retailer experience is planned to include product and inventory management, order handling, billing, invoicing, sales insights and wholesale procurement support."],
-  ["Is VAZP available across Kerala?", "Service availability is still being confirmed. The map shows Kerala's district boundaries for geographic context only; it does not indicate active service coverage."]
+const faq = [
+  ["What is VAZP?", "VAZP is a local-commerce ecosystem being developed to connect customers, neighbourhood retailers, delivery partners and wholesalers."],
+  ["Can I order from shops near me today?", "The public website is an introduction to the VAZP platform. Live ordering and service availability should be confirmed through the official VAZP launch channels."],
+  ["Is VAZP available throughout Kerala?", "Service coverage is still being confirmed. The map on this page shows Kerala's district geography only and does not mark active service areas."],
+  ["What can a retailer use VAZP for?", "The planned retailer experience brings together product and inventory management, order handling, billing, sales visibility and wholesale procurement support."],
+  ["How can I join as a delivery partner or wholesaler?", "Use the official VAZP contact and onboarding channels for current participation details. This page does not submit a live application."]
 ];
-
-function Reveal({ children, className = "", delay = 0 }) {
-  const reduce = useReducedMotion();
-  return (
-    <motion.div
-      className={className}
-      initial={reduce ? false : { opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.14 }}
-      transition={{ duration: 0.55, delay, ease: [0.22, 1, 0.36, 1] }}
-    >
-      {children}
-    </motion.div>
-  );
-}
 
 function Header() {
   const [open, setOpen] = useState(false);
-  const links = [
-    ["How it works", "#how-it-works"],
-    ["For shops", "#retailers"],
-    ["Delivery partners", "#delivery"],
-    ["Wholesale", "#wholesale"]
-  ];
-  return (
-    <header className="site-header">
-      <a className="brand" href="#top" aria-label="VAZP home">VAZP<span>.</span></a>
-      <nav className={open ? "primary-nav is-open" : "primary-nav"} aria-label="Main navigation">
-        {links.map(([label, href]) => (
-          <a href={href} key={label} onClick={() => setOpen(false)}>{label}</a>
-        ))}
-        <a className="mobile-nav-cta" href="https://vazp.in/" target="_blank" rel="noreferrer">Visit VAZP <ArrowUpRight size={15}/></a>
-      </nav>
-      <a className="header-cta" href="https://vazp.in/" target="_blank" rel="noreferrer">Visit VAZP <ArrowUpRight size={15}/></a>
-      <button className="menu-toggle" onClick={() => setOpen(!open)} aria-label={open ? "Close navigation" : "Open navigation"} aria-expanded={open}>
-        {open ? <X size={22}/> : <Menu size={22}/>}
-      </button>
-    </header>
-  );
+  const links = [["The network", "#network"], ["How it works", "#journey"], ["Who it's for", "#people"], ["Kerala", "#kerala"]];
+  return <header className="header">
+    <a className="wordmark" href="#top" aria-label="VAZP home">vazp<span>®</span></a>
+    <button className="mobile-menu" onClick={() => setOpen(!open)} aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open}>{open ? <X/> : <Menu/>}</button>
+    <nav className={open ? "nav nav-open" : "nav"} aria-label="Main navigation">
+      {links.map(([label, href]) => <a key={label} href={href} onClick={() => setOpen(false)}>{label}</a>)}
+      <a className="nav-cta" href="https://vazp.in/" target="_blank" rel="noreferrer">Visit VAZP <ArrowUpRight size={15}/></a>
+    </nav>
+  </header>;
 }
 
 function Hero() {
-  return (
-    <section className="hero-section" id="top">
-      <div className="hero-inner">
-        <Reveal className="hero-content">
-          <p className="eyebrow"><span className="eyebrow-mark"/> LOCAL COMMERCE, CONNECTED</p>
-          <h1>Your neighbourhood,<br/><em>connected.</em></h1>
-          <p className="hero-description">Discover nearby shops. Make local orders. Connect the people and businesses that keep neighbourhoods moving.</p>
-          <div className="hero-actions">
-            <a className="button-primary" href="#how-it-works">Explore VAZP <ArrowRight size={17}/></a>
-            <a className="text-link" href="#network">Get to know the network <ArrowUpRight size={16}/></a>
-          </div>
-          <div className="hero-footnote"><span className="hero-footnote-line"/> Built around local commerce in Kerala</div>
-        </Reveal>
-        <Reveal className="hero-art" delay={0.12}>
-          <div className="hero-photo">
-            <img src="https://images.pexels.com/photos/38873001/pexels-photo-38873001.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="A traditional neighbourhood shop in Thiruvananthapuram, Kerala" fetchPriority="high"/>
-          </div>
-          <div className="hero-image-caption"><span>LOCAL STORES</span><span>LOCAL CONNECTIONS</span></div>
-          <div className="discovery-note">
-            <div className="discovery-icon"><Search size={17}/></div>
-            <div><strong>Find your nearby favourites</strong><small>Local discovery, made simpler.</small></div>
-            <ArrowUpRight size={17}/>
-          </div>
-        </Reveal>
+  return <section className="hero" id="top">
+    <div className="hero-topline"><span><i/> A LOCAL COMMERCE NETWORK</span><span>BUILT AROUND THE NEIGHBOURHOOD · KERALA</span></div>
+    <div className="hero-grid">
+      <div className="hero-copy">
+        <p className="kicker">THE EVERYDAY, CONNECTED.</p>
+        <h1>Good things<br/>are <em>closer.</em></h1>
+        <p className="hero-intro">The shop around the corner. The people who run it. The delivery that brings it home. VAZP connects the moving parts of local commerce.</p>
+        <div className="hero-actions"><a className="btn-red" href="#network">Get to know VAZP <ArrowRight size={17}/></a><a className="under-link" href="#journey">See how it works <ArrowDownRight size={16}/></a></div>
+        <div className="hero-index"><span>01 / 04</span><span>LOCAL COMMERCE, IN A NEW LIGHT</span></div>
       </div>
-      <div className="hero-bottom-rule"><span>01</span><span>LOCAL FIRST, DIGITAL FORWARD</span><span>SCROLL TO EXPLORE ↓</span></div>
-    </section>
-  );
+      <div className="hero-visual">
+        <img src="https://images.pexels.com/photos/38873001/pexels-photo-38873001.jpeg?auto=compress&cs=tinysrgb&w=1800" alt="A neighbourhood shop and the everyday commerce happening inside" fetchPriority="high"/>
+        <div className="photo-stamp"><span>THE LOCAL<br/>WAY FORWARD</span><b>V.</b></div>
+        <div className="hero-caption"><span>PEOPLE FIRST. LOCAL ALWAYS.</span><span>01 — VAZP / KERALA</span></div>
+      </div>
+    </div>
+    <div className="ticker" aria-label="VAZP connects customers, retailers, delivery partners and wholesalers"><div className="ticker-track"><span>SHOP LOCAL</span><b>×</b><span>SELL SMARTER</span><b>×</b><span>DELIVER TOGETHER</span><b>×</b><span>SUPPLY BETTER</span><b>×</b><span>SHOP LOCAL</span><b>×</b><span>SELL SMARTER</span><b>×</b><span>DELIVER TOGETHER</span><b>×</b><span>SUPPLY BETTER</span><b>×</b></div></div>
+  </section>;
 }
 
-function NetworkSection() {
-  return (
-    <section className="network-section section-pad" id="network">
-      <div className="section-intro">
-        <p className="eyebrow">THE VAZP NETWORK</p>
-        <h2>One local ecosystem.<br/><em>Four connected experiences.</em></h2>
-      </div>
-      <div className="network-copy">
-        <p>Local commerce works because people, shops and suppliers work together. VAZP is being built to bring those connections into one shared network.</p>
-        <a className="text-link" href="#how-it-works">See how it connects <ArrowRight size={16}/></a>
-      </div>
-      <div className="network-diagram" aria-label="VAZP connects customers, retailers, delivery partners and wholesalers">
-        <div className="network-center"><span>VAZP</span><small>LOCAL COMMERCE NETWORK</small></div>
-        <div className="network-orbit orbit-one"><span className="orbit-dot"/></div>
-        <div className="network-node node-customer"><ShoppingBag/><span>Customers</span></div>
-        <div className="network-node node-retailer"><Store/><span>Retailers</span></div>
-        <div className="network-node node-delivery"><Bike/><span>Delivery partners</span></div>
-        <div className="network-node node-wholesale"><Package/><span>Wholesalers</span></div>
-        <div className="network-caption">A connected network, designed around local needs.</div>
-      </div>
-    </section>
-  );
+function Network() {
+  return <section className="network section-pad" id="network">
+    <div className="section-head"><p className="eyebrow">01 — THE IDEA</p><h2>Local commerce<br/>doesn't work in silos.</h2></div>
+    <div className="network-body"><p className="large-copy">It works because four sides show up for each other. VAZP is being built to bring those everyday connections into one network.</p><p className="small-copy">Not another storefront. A connected layer for the people, shops and supply that keep a neighbourhood moving.</p></div>
+    <div className="loop-board">
+      <div className="loop-center"><span>VAZP</span><small>THE LOCAL LOOP</small></div>
+      <div className="loop-path path-a"/><div className="loop-path path-b"/>
+      <div className="loop-node node-a"><ShoppingBag/><span>Customers</span><small>DISCOVER & ORDER</small></div>
+      <div className="loop-node node-b"><Store/><span>Local shops</span><small>SELL & PREPARE</small></div>
+      <div className="loop-node node-c"><Bike/><span>Delivery partners</span><small>PICK UP & DELIVER</small></div>
+      <div className="loop-node node-d"><Package/><span>Wholesalers</span><small>SUPPLY & REPLENISH</small></div>
+      <div className="loop-foot"><span>ONE NETWORK</span><span>FOUR CONNECTED ROLES</span><span>LOCAL BY DESIGN</span></div>
+    </div>
+  </section>;
 }
 
-function HowItWorks() {
-  const steps = [
-    ["01", "Discover", "Customers find nearby stores and explore what they offer.", Search],
-    ["02", "Order", "A customer places an order with a local retailer.", ShoppingBag],
-    ["03", "Prepare", "The retailer receives and prepares the order.", Store],
-    ["04", "Deliver", "A delivery partner completes the local journey.", Bike]
-  ];
-  return (
-    <section className="journey-section section-pad" id="how-it-works">
-      <div className="journey-heading">
-        <p className="eyebrow">HOW LOCAL ORDERS MOVE</p>
-        <h2>From a nearby shop<br/>to your <em>doorstep.</em></h2>
-        <p className="journey-lead">A simple view of the customer order journey VAZP is designed to support.</p>
-      </div>
-      <div className="journey-steps">
-        {steps.map(([num, title, copy, Icon], index) => (
-          <Reveal className="journey-step" key={num} delay={index * 0.07}>
-            <div className="journey-step-top"><span>{num}</span><Icon size={21}/></div>
-            <h3>{title}</h3>
-            <p>{copy}</p>
-          </Reveal>
-        ))}
-      </div>
-      <p className="journey-disclaimer"><span/> Illustrative journey — not a live order or tracking screen.</p>
-    </section>
-  );
+function Journey() {
+  const steps = [["01","Discover","Find a nearby shop and see what it offers.",Search],["02","Place an order","Choose what you need and send it to the shop.",ShoppingBag],["03","Shop prepares","The retailer gets the order ready.",Store],["04","Delivered locally","A delivery partner completes the journey.",Bike]];
+  const [active,setActive] = useState(0);
+  const StepIcon = steps[active][3];
+  return <section className="journey section-pad" id="journey">
+    <div className="journey-top"><p className="eyebrow">02 — THE CUSTOMER JOURNEY</p><span className="journey-note">AN ILLUSTRATIVE FLOW / NOT LIVE TRACKING</span></div>
+    <div className="journey-layout"><div><h2>From a familiar<br/>shop to your <em>door.</em></h2><p className="journey-copy">A simple local order, with the people behind it visible at every step.</p><div className="step-tabs" role="tablist" aria-label="Order journey steps">{steps.map(([n,label],i)=><button key={n} className={active===i?"step-tab active":"step-tab"} role="tab" aria-selected={active===i} onClick={()=>setActive(i)}><span>{n}</span>{label}<ArrowUpRight size={14}/></button>)}</div></div>
+      <div className="journey-detail"><div className="detail-top"><span>THE LOCAL LOOP / STEP {steps[active][0]}</span><span>0{active+1} — 04</span></div><div className="detail-icon"><StepIcon size={35}/></div><h3>{steps[active][1]}</h3><p>{steps[active][2]}</p><div className="detail-progress">{steps.map((s,i)=><i key={s[0]} className={i<=active?"filled":""}/>)}</div><div className="detail-bottom"><button disabled={active===0} onClick={()=>setActive(v=>v-1)}>Previous</button><button onClick={()=>setActive(v=>(v+1)%4)}>{active===3?"Replay journey":"Next step"} <ArrowRight size={15}/></button></div></div>
+    </div>
+  </section>;
 }
 
-function AudienceSection() {
-  return (
-    <section className="audience-section" aria-labelledby="audience-heading">
-      <div className="audience-top section-pad">
-        <div><p className="eyebrow">MADE FOR EVERY SIDE OF LOCAL COMMERCE</p><h2 id="audience-heading">A better-connected<br/><em>neighbourhood.</em></h2></div>
-        <p>Different people. Different everyday needs. One network designed to bring them closer.</p>
-      </div>
-      <div className="audience-list">
-        {audience.map(({ number, name, eyebrow, title, copy, Icon, image, imageAlt }, index) => (
-          <article className={"audience-row audience-row-" + number} id={name === "Retailers" ? "retailers" : name === "Delivery partners" ? "delivery" : name === "Wholesalers" ? "wholesale" : undefined} key={number}>
-            <div className="audience-image"><img src={image} alt={imageAlt} loading="lazy" decoding="async"/><span className="audience-image-number">{number}</span></div>
-            <div className="audience-text">
-              <p className="eyebrow"><Icon size={15}/> {eyebrow}</p>
-              <h3>{title}</h3>
-              <p className="audience-description">{copy}</p>
-              <span className="audience-role">{name}</span>
-            </div>
-          </article>
-        ))}
-      </div>
-    </section>
-  );
+function People() {
+  const [selected,setSelected] = useState("customer");
+  const role = roles.find(r=>r.id===selected);
+  const RoleIcon = role.Icon;
+  return <section className="people section-pad" id="people">
+    <div className="people-heading"><div><p className="eyebrow">03 — FOUR SIDES OF ONE NETWORK</p><h2>One platform.<br/><em>Different everyday needs.</em></h2></div><p>Choose a side of local commerce to see where VAZP fits into the day.</p></div>
+    <div className="people-tabs" role="tablist" aria-label="Choose an audience">{roles.map(({id,number,name,Icon})=><button key={id} className={selected===id?"people-tab selected":"people-tab"} role="tab" aria-selected={selected===id} onClick={()=>setSelected(id)}><span>{number}</span><Icon size={18}/>{name}<ArrowUpRight size={15}/></button>)}</div>
+    <div className="people-feature" role="tabpanel"><div className="people-image"><img src={role.image} alt={role.name+" in a local commerce setting"} loading="lazy"/><span>{role.number} / 04</span></div><div className="people-content"><div className="people-label"><RoleIcon size={18}/><span>{role.name.toUpperCase()}</span></div><h3>{role.title}</h3><p>{role.copy}</p><a href="https://vazp.in/" target="_blank" rel="noreferrer">{role.action} <ArrowUpRight size={16}/></a><small>Feature availability and onboarding details should be confirmed with VAZP.</small></div></div>
+  </section>;
 }
 
-function WholesaleSection() {
-  return (
-    <section className="wholesale-section section-pad">
-      <div className="wholesale-text">
-        <p className="eyebrow">BEHIND EVERY LOCAL SHOP</p>
-        <h2>Local shelves need<br/>a connected <em>backbone.</em></h2>
-        <p>VAZP also looks beyond the shop counter — connecting retailers and wholesalers through a planned supply experience for supplier discovery, quotations and stock replenishment.</p>
-        <a className="text-link" href="#wholesale">Explore the wholesale network <ArrowUpRight size={16}/></a>
-      </div>
-      <div className="supply-flow">
-        <div className="supply-entity"><span className="supply-icon"><Store/></span><div><small>LOCAL BUSINESS</small><strong>Retailer</strong><span>Stock requirements</span></div></div>
-        <div className="supply-connector"><span/><span/><span/><span/></div>
-        <div className="supply-entity"><span className="supply-icon supply-icon-red"><Package/></span><div><small>SUPPLY NETWORK</small><strong>Wholesaler</strong><span>Products & quotations</span></div></div>
-        <p className="supply-note">A separate B2B journey within the wider VAZP ecosystem.</p>
-      </div>
-    </section>
-  );
+function AppExperience() {
+  return <section className="app-experience"><div className="section-pad app-exp-intro"><p className="eyebrow">04 — THE PRODUCT, IN CONTEXT</p><h2>Not just a promise.<br/><em>See the experience.</em></h2><p>Explore illustrative customer, retailer and delivery-partner screens. These are product concepts, not connected live accounts.</p></div><AppShowcase/></section>;
 }
 
-function CoverageSection() {
-  const districts = ["Kasaragod", "Kannur", "Wayanad", "Kozhikode", "Malappuram", "Palakkad", "Thrissur", "Ernakulam", "Idukki", "Kottayam", "Alappuzha", "Pathanamthitta", "Kollam", "Thiruvananthapuram"];
-  return (
-    <section className="coverage-section section-pad" id="coverage">
-      <div className="coverage-copy">
-        <p className="eyebrow">ROOTED IN KERALA</p>
-        <h2>Local by nature.<br/><em>Connected by design.</em></h2>
-        <p>Kerala is where the VAZP story begins. We want to make neighbourhood commerce easier to discover and more connected, one local community at a time.</p>
-        <div className="coverage-status"><span className="status-indicator"/> Service coverage details are being confirmed.</div>
-        <p className="coverage-note">The map shows district boundaries for geographic context only. No district is currently marked as an active VAZP service area.</p>
-        <a className="coverage-source" href="https://github.com/opendatakerala/kl_district" target="_blank" rel="noreferrer">District boundary data: Open Data Kerala / OpenStreetMap <ArrowUpRight size={13}/></a>
-      </div>
-      <div className="coverage-visual">
-        <div className="map-heading"><span>KERALA</span><span>14 DISTRICTS</span></div>
-        <img className="kerala-district-map" src={keralaDistricts} alt="Kerala map divided into its 14 district boundaries. No service areas are highlighted." loading="lazy"/>
-        <div className="district-list">{districts.map((district, i) => <span key={district}><small>{String(i + 1).padStart(2, "0")}</small>{district}</span>)}</div>
-        <div className="map-legend"><span/><p>District boundary · Coverage not yet confirmed</p></div>
-      </div>
-    </section>
-  );
+function Kerala() {
+  const districts=["Kasaragod","Kannur","Wayanad","Kozhikode","Malappuram","Palakkad","Thrissur","Ernakulam","Idukki","Kottayam","Alappuzha","Pathanamthitta","Kollam","Thiruvananthapuram"];
+  return <section className="kerala section-pad" id="kerala"><div className="kerala-copy"><p className="eyebrow">05 — WHERE THE STORY BEGINS</p><h2>Rooted here.<br/><em>Made to connect.</em></h2><p>Kerala is where the VAZP story begins. A place of closely connected communities, independent shops and everyday local networks.</p><div className="coverage-status"><i/>Service coverage is being confirmed.</div><p className="coverage-caveat">The map is geographic context only. It does not indicate active VAZP service locations.</p><a className="map-source" href="https://github.com/opendatakerala/kl_district" target="_blank" rel="noreferrer">District boundary source: Open Data Kerala <ArrowUpRight size={14}/></a></div><div className="kerala-map-wrap"><div className="map-topline"><span>KERALA / INDIA</span><span>14 DISTRICTS</span></div><img src={keralaMap} alt="Map of Kerala showing all 14 district boundaries; no service coverage is highlighted." loading="lazy"/><div className="districts">{districts.map((d,i)=><span key={d}><b>{String(i+1).padStart(2,"0")}</b>{d}</span>)}</div><div className="map-legend"><i/>Administrative district boundaries · Not service coverage</div></div></section>;
 }
 
-function FAQSection() {
-  return (
-    <section className="faq-section section-pad">
-      <div className="faq-heading"><p className="eyebrow">GOOD TO KNOW</p><h2>Questions, <em>answered.</em></h2><p>A little more about the VAZP network and what it is being built to do.</p></div>
-      <div className="faq-items">
-        {faqs.map(([q, a], i) => <details key={q} className="faq-item">
-          <summary><span className="faq-index">{String(i + 1).padStart(2, "0")}</span>{q}<ChevronDown size={18}/></summary>
-          <p>{a}</p>
-        </details>)}
-      </div>
-    </section>
-  );
+function FAQ() {
+  const [open,setOpen]=useState(0);
+  return <section className="faq section-pad"><div className="faq-title"><p className="eyebrow">06 — GOOD TO KNOW</p><h2>Clear answers.<br/><em>No guesswork.</em></h2><p>What VAZP is, who it's for and what is still being confirmed.</p></div><div className="faq-list">{faq.map(([q,a],i)=><div className={open===i?"faq-row open":"faq-row"} key={q}><button aria-expanded={open===i} onClick={()=>setOpen(open===i?-1:i)}><span>{String(i+1).padStart(2,"0")}</span>{q}<ChevronDown size={18}/></button>{open===i&&<p>{a}</p>}</div>)}</div></section>;
 }
 
 function Footer() {
-  return (
-    <footer className="site-footer">
-      <div className="footer-main">
-        <a className="brand footer-brand" href="#top">VAZP<span>.</span></a>
-        <p>Local commerce, connected.<br/>Built around the neighbourhood.</p>
-        <a className="footer-visit" href="https://vazp.in/" target="_blank" rel="noreferrer">Visit vazp.in <ArrowUpRight size={15}/></a>
-      </div>
-      <div className="footer-bottom"><span>© {new Date().getFullYear()} VAZP</span><span>Made for local commerce.</span><a href="#top">Back to top ↑</a></div>
-    </footer>
-  );
+  return <footer className="footer"><div className="footer-main section-pad"><div><a className="wordmark footer-wordmark" href="#top">vazp<span>®</span></a><p>Local commerce.<br/>Closer to home.</p></div><div className="footer-cta"><span>THE LOCAL LOOP STARTS HERE.</span><a href="https://vazp.in/" target="_blank" rel="noreferrer">Discover VAZP <ArrowUpRight size={18}/></a></div></div><div className="footer-bottom section-pad"><span>© {new Date().getFullYear()} VAZP</span><span>BUILT AROUND LOCAL COMMERCE</span><a href="#top">BACK TO TOP ↑</a></div></footer>;
 }
 
 export default function App() {
-  return (
-    <main className="vazp-site">
-      <Header/>
-      <Hero/>
-      <NetworkSection/>
-      <HowItWorks/>
-      <AppShowcase/>
-      <AudienceSection/>
-      <WholesaleSection/>
-      <CoverageSection/>
-      <FAQSection/>
-      <Footer/>
-    </main>
-  );
+  return <main className="vazp"><Header/><Hero/><Network/><Journey/><People/><AppExperience/><Kerala/><FAQ/><Footer/></main>;
 }
