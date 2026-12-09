@@ -23,7 +23,7 @@
 .vx-device{height:610px;width:100%;position:relative;border-radius:37px;background:#fff;border:7px solid #202020;box-shadow:0 20px 60px #17171724,0 0 0 1px #000;overflow:hidden}
 .vx-device.dark{background:#111;color:#fff;border-color:#161616}
 .vx-island{position:absolute;z-index:5;top:7px;left:50%;transform:translateX(-50%);width:90px;height:21px;background:#171717;border-radius:0 0 14px 14px}
-.vx-status{height:31px;padding:7px 17px 0;display:flex;justify-content:space-between;font-size:9px;font-weight:800;position:relative;z-index:2}
+.vx-device-statusbar{height:31px;padding:7px 17px 0;display:flex;justify-content:space-between;font-size:9px;font-weight:800;position:relative;z-index:2}
 .vx-screen{height:calc(100% - 54px);overflow:auto;scrollbar-width:none;position:relative;background:#fff;color:#171717}
 .vx-screen::-webkit-scrollbar{display:none}
 .vx-device.dark .vx-screen{background:#111;color:#fff}
@@ -141,7 +141,7 @@
 .vx-order-card>small,.vx-shop-order p{font-size:8px;color:#888;margin:0}
 .vx-order-card>strong,.vx-shop-order>strong{font-size:12px}
 .vx-order-card>button{border:0;background:none;color:#e5232e;font-size:9px;font-weight:800;text-align:left;padding:5px 0;display:flex;gap:5px;align-items:center}
-.vx-status{font-size:8px;color:#1c8a4c;background:#e8f7ed;border-radius:20px;padding:5px 8px;justify-self:start}
+.vx-status-pill{font-size:8px;color:#1c8a4c;background:#e8f7ed;border-radius:20px;padding:5px 8px;justify-self:start}
 .vx-status.muted{color:#b06b16;background:#fff5e7}
 .vx-darklaunch .vx-brand{color:white}.vx-darklaunch .vx-launch p{color:#aaa}.vx-darklaunch .vx-legal{color:#777}
 .vx-darklaunch .vx-bike-art{background:#e5232e;color:white}
@@ -210,3 +210,123 @@
 @media(max-width:1100px){.vx-phone-stage{grid-template-columns:1fr}.vx-side-note{display:none}.vx-phones{max-width:900px;margin:auto;gap:15px}.vx-device{height:590px}.vx-device-wrap{max-width:270px}}
 @media(max-width:700px){.vx-showcase{padding:58px 4% 48px}.vx-showcase-head h2{font-size:35px}.vx-showcase-head p{font-size:12px}.vx-role-switch{margin:23px auto 27px;gap:6px}.vx-role-switch button{padding:9px 11px;font-size:9px}.vx-phones{display:flex;flex-direction:column;align-items:center;gap:35px}.vx-phone-active,.vx-phone-muted{opacity:1;transform:none}.vx-device-wrap{max-width:300px}.vx-device{height:620px}.vx-device-label{margin-bottom:9px}.vx-showcase-foot{font-size:9px;line-height:1.5;align-items:flex-start}}
 @media(min-width:701px) and (max-width:1100px){.vx-phones{grid-template-columns:repeat(3,minmax(0,1fr))}.vx-device{height:560px;border-radius:30px}.vx-device-wrap{max-width:240px}.vx-screen{height:calc(100% - 54px)}.vx-launch{min-height:490px}.vx-side-note{display:none}}
+
+
+/* Accessibility and responsive refinements */
+.vx-showcase { overflow: visible; }
+.vx-device-statusbar {
+  height: 31px; min-height: 31px; padding: 7px 17px 0;
+  display: flex; align-items: flex-start; justify-content: space-between;
+  color: #171717; background: #fff; font-size: 10px; line-height: 1;
+  font-weight: 800; position: relative; z-index: 2;
+}
+.vx-device.dark .vx-device-statusbar { color: #171717; background: #fff; }
+.vx-status-pill {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 26px; padding: 5px 10px; border-radius: 999px;
+  background: #e8f7ed; color: #176b39; font-size: 10px;
+  line-height: 1.25; font-weight: 800; white-space: nowrap;
+}
+.vx-status-pill.muted { background: #fff3df; color: #85520b; }
+.vx-device { height: 680px; }
+.vx-screen { height: calc(100% - 54px); overscroll-behavior: contain; }
+.vx-device-label { min-height: 42px; }
+.vx-device-label b { font-size: 14px; }
+.vx-device-label small { font-size: 11px; }
+.vx-device-label button {
+  width: 40px; height: 40px; display: grid; place-items: center;
+  border: 1px solid #e5e5e5; border-radius: 50%; background: #fff;
+}
+.vx-role-switch button {
+  min-height: 48px; padding: 12px 19px; font-size: 13px; cursor: pointer;
+}
+.vx-primary {
+  min-height: 48px; border-radius: 10px; padding: 13px 14px;
+  font-size: 13px; line-height: 1.3; cursor: pointer;
+}
+.vx-outline, .vx-payment, .vx-issue {
+  min-height: 48px; font-size: 12px; cursor: pointer;
+}
+.vx-appbar { min-height: 52px; height: 52px; font-size: 14px; }
+.vx-appbar button, .vx-iconbtn {
+  min-width: 42px; min-height: 42px; cursor: pointer;
+}
+.vx-pad { padding: 14px 18px 26px; }
+.vx-label { font-size: 10px; letter-spacing: .06em; }
+.vx-input { min-height: 48px; height: auto; font-size: 13px; }
+.vx-login-brand h2 { font-size: 31px; }
+.vx-login-brand p, .vx-footnote { font-size: 10px; line-height: 1.55; }
+.vx-greeting h2 { font-size: 27px; }
+.vx-greeting p { font-size: 11px; }
+.vx-address { min-height: 50px; }
+.vx-address small { font-size: 9px; }
+.vx-address b { font-size: 11px; }
+.vx-search { min-height: 44px; height: auto; font-size: 11px; }
+.vx-category-row button { min-height: 68px; font-size: 10px; }
+.vx-category-row img { height: 58px; }
+.vx-section-title { font-size: 12px; }
+.vx-section-title button { min-height: 36px; font-size: 11px; }
+.vx-product-row { min-height: 66px; gap: 11px; }
+.vx-product-row img { width: 52px; height: 52px; }
+.vx-product-row b, .vx-product-row strong { font-size: 11px; }
+.vx-product-row small { font-size: 10px; }
+.vx-add { min-width: 40px; min-height: 40px; cursor: pointer; }
+.vx-nav { min-height: 58px; height: 58px; }
+.vx-nav button { min-width: 58px; min-height: 48px; gap: 4px; cursor: pointer; }
+.vx-nav small { font-size: 9px; }
+.vx-cart-item { min-height: 48px; font-size: 10px; gap: 8px; }
+.vx-cart-item>strong { font-size: 10px; }
+.vx-cart-item button { min-width: 30px; min-height: 30px; justify-content: center; cursor: pointer; }
+.vx-total { min-height: 36px; font-size: 11px; }
+.vx-payment { padding: 12px; }
+.vx-order-id small, .vx-order-id span { font-size: 10px; }
+.vx-order-id b { font-size: 18px; }
+.vx-timeline b { font-size: 11px; }
+.vx-timeline small { font-size: 10px; }
+.vx-issue { padding: 13px; font-size: 11px; }
+.vx-order-card>b, .vx-shop-order>b { font-size: 12px; }
+.vx-order-card>small, .vx-shop-order p { font-size: 10px; }
+.vx-order-card>strong, .vx-shop-order>strong { font-size: 14px; }
+.vx-order-card>button { min-height: 38px; font-size: 11px; cursor: pointer; }
+.vx-partner-greeting h2, .vx-shop-welcome h2 { font-size: 27px; }
+.vx-partner-greeting>small, .vx-shop-welcome>small { font-size: 10px; }
+.vx-earnings small { font-size: 9px; }
+.vx-earnings span { font-size: 10px; }
+.vx-delivery-request h3 { font-size: 15px; }
+.vx-delivery-request>p, .vx-request-stats { font-size: 10px; }
+.vx-stop b { font-size: 11px; }
+.vx-stop p, .vx-stop small { font-size: 9px; }
+.vx-quick-actions button { min-height: 76px; font-size: 10px; cursor: pointer; }
+.vx-shop-line b, .vx-shop-line strong { font-size: 11px; }
+.vx-shop-line small { font-size: 10px; }
+.vx-showcase-foot { font-size: 12px; line-height: 1.6; }
+.vx-role-switch button:focus-visible,
+.vx-primary:focus-visible,
+.vx-outline:focus-visible,
+.vx-device button:focus-visible {
+  outline: 3px solid #e5232e; outline-offset: 3px;
+}
+.vx-device button:disabled { cursor: not-allowed; opacity: .55; }
+@media (max-width: 1100px) {
+  .vx-device { height: 660px; }
+  .vx-device-wrap { max-width: 290px; }
+}
+@media (max-width: 700px) {
+  .vx-showcase { padding: 54px 18px 46px; }
+  .vx-showcase-head h2 { font-size: clamp(30px, 8vw, 38px); line-height: 1.08; }
+  .vx-showcase-head p { font-size: 14px; line-height: 1.65; }
+  .vx-role-switch { display: grid; grid-template-columns: 1fr; width: min(100%, 340px); }
+  .vx-role-switch button { justify-content: center; min-height: 50px; font-size: 14px; }
+  .vx-phones { width: 100%; gap: 34px; }
+  .vx-device-wrap { max-width: min(100%, 340px); }
+  .vx-device { height: min(700px, 178vw); min-height: 620px; border-width: 6px; border-radius: 34px; }
+  .vx-screen { height: calc(100% - 54px); }
+  .vx-launch { min-height: 550px; }
+  .vx-showcase-foot { align-items: flex-start; font-size: 11px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vx-device *, .vx-device *::before, .vx-device *::after {
+    scroll-behavior: auto !important; transition-duration: .01ms !important;
+    animation-duration: .01ms !important; animation-iteration-count: 1 !important;
+  }
+}
