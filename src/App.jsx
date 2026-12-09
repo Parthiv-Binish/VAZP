@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "motion/react";
-import { ArrowRight, ArrowUpRight, ShoppingBag, Store, Bike, Package, Check, Play, MapPin, Menu, X } from "lucide-react";
+import { ArrowRight, ArrowUpRight, ShoppingBag, Store, Bike, Package, Check, Play, MapPin, Menu, X, ChevronUp, Sparkles } from "lucide-react";
 
 const roles = [
   { title: "Customers", copy: "Discover and order from nearby shops", Icon: ShoppingBag, image: "https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=900&q=85" },
@@ -39,10 +39,10 @@ function App() {
 
     <section className="hero" id="about">
       <div className="hero-copy">
-        <span className="eyebrow">LOCAL COMMERCE. CONNECTED.</span>
+        <span className="hero-kicker"><Sparkles size={14}/> LOCAL COMMERCE, REIMAGINED</span>
         <h1>Local<br/>Commerce.<br/><em>Powered<br/>by VAZP.</em></h1>
-        <p>Discover. Order. Support local.<br/>Across Kerala.</p>
-        <div className="hero-buttons"><a className="red-button" href="#ecosystem">Get Started <ArrowRight size={16}/></a><a className="watch-link" href="#journey"><span><Play size={12}/></span> Watch how it works</a></div>
+        <p>Discover the shops around you. Shop your neighbourhood. Keep local life moving.</p>
+        <div className="hero-buttons"><a className="red-button" href="#ecosystem">Explore VAZP <ArrowRight size={16}/></a><a className="watch-link" href="#journey"><span><Play size={12}/></span> See how it works</a></div><div className="hero-proof"><span><i/> Customers</span><span><i/> Local shops</span><span><i/> Delivery</span></div>
       </div>
       <div className="hero-visual">
         <img src="https://images.unsplash.com/photo-1604719312566-8912e9c8a213?auto=format&fit=crop&w=1600&q=90" alt="A well-stocked neighbourhood grocery store" fetchPriority="high"/>
@@ -98,7 +98,7 @@ function App() {
       <div className="closing-photo photo-two"><img src="https://images.unsplash.com/photo-1593693411515-c20261bcad6e?auto=format&fit=crop&w=1000&q=88" alt="Traditional Kerala architecture" loading="lazy" decoding="async"/></div>
       <div className="closing-red"><strong>VAZP</strong><span>Local. Together.</span></div>
     </section>
-    <footer className="footer"><a className="footer-logo" href="#top">VAZP</a><span>About</span><span>Careers</span><span>Help</span><a href="https://vazp.in/" target="_blank" rel="noreferrer">Contact</a><div className="socials"><a href="https://instagram.com/" aria-label="Instagram">IG</a><a href="https://youtube.com/" aria-label="YouTube">YT</a><a href="https://linkedin.com/" aria-label="LinkedIn">in</a></div></footer>
+    <a className="back-top" href="#top" aria-label="Back to top"><ChevronUp size={18}/></a><footer className="footer"><a className="footer-logo" href="#top">VAZP</a><span>About</span><span>Careers</span><span>Help</span><a href="https://vazp.in/" target="_blank" rel="noreferrer">Contact</a><div className="socials"><a href="https://instagram.com/" aria-label="Instagram">IG</a><a href="https://youtube.com/" aria-label="YouTube">YT</a><a href="https://linkedin.com/" aria-label="LinkedIn">in</a></div></footer>
   </main>;
 }
 export default App;
