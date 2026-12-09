@@ -26,7 +26,7 @@ function KeralaMap() {
 function App() {
   const [stage, setStage] = useState(0);
   const [menu, setMenu] = useState(false);
-  const links = [["For Customers","#ecosystem"],["For Shops","#ecosystem"],["For Partners","#journey"],["About","#about"]];
+  const links = [["How it works","#how-it-works"],["For customers","#ecosystem"],["For shops","#ecosystem"],["Wholesale","#wholesale"]];
   return <main className="vazp">
     <header className="topbar" id="top">
       <a className="wordmark" href="#top">VAZP</a>
@@ -53,7 +53,38 @@ function App() {
       <div className="role-flow">{roles.map(({title,copy,Icon,image},i)=><React.Fragment key={title}><Reveal delay={i*.08}><article className="role-card"><div className="role-image"><img src={image.replace("photo- bike","photo-1526367790999-0150786686a2")} alt=""/></div><span className="role-icon"><Icon size={19}/></span><h3>{title}</h3><p>{copy}</p></article></Reveal>{i!==roles.length-1&&<ArrowRight className="flow-arrow"/>}</React.Fragment>)}</div>
     </section>
 
-    <section className="journey-band" id="journey">
+
+    <section className="story-section" id="how-it-works">
+      <div className="story-heading"><span className="eyebrow red">WHY LOCAL MATTERS</span><h2>Your next great find<br/><em>could be next door.</em></h2></div>
+      <div className="story-body"><p>Every neighbourhood has shops worth discovering. The challenge is finding what they offer without visiting each one. VAZP is being built to bring nearby stores and the people they serve closer together.</p><p>One connected network can make local discovery simpler for customers, give independent retailers useful digital tools, and create more ways for delivery partners and wholesalers to participate.</p></div>
+    </section>
+
+    <section className="audience-section" aria-labelledby="audience-title">
+      <div className="audience-heading"><span className="eyebrow red">ONE NETWORK. FOUR EXPERIENCES.</span><h2 id="audience-title">Built around the people<br/>who keep local life moving.</h2></div>
+      <div className="audience-grid">
+        <article><span>01 / CUSTOMERS</span><h3>Find your neighbourhood favourites.</h3><p>Explore nearby shops, browse the products they offer, place local orders and follow the delivery journey — all from one place.</p><b>Discover nearby shops <ArrowUpRight size={15}/></b></article>
+        <article><span>02 / RETAILERS</span><h3>Bring your shop into the digital world.</h3><p>Manage products and inventory, organise orders, create bills and invoices, and keep an eye on sales with tools designed for everyday retail.</p><b>Run your shop with clarity <ArrowUpRight size={15}/></b></article>
+        <article><span>03 / DELIVERY PARTNERS</span><h3>Make local journeys count.</h3><p>Connect with delivery requests, navigate familiar neighbourhoods and keep track of your work and earnings in one experience.</p><b>Move your community forward <ArrowUpRight size={15}/></b></article>
+        <article><span>04 / WHOLESALERS</span><h3>Connect supply with local demand.</h3><p>Help retailers discover suppliers, request quotations and plan replenishment through a more connected wholesale network.</p><b>Strengthen the supply chain <ArrowUpRight size={15}/></b></article>
+      </div>
+    </section>
+
+    <section className="wholesale-section" id="wholesale">
+      <div className="wholesale-copy"><span className="eyebrow">BEYOND THE SHOP COUNTER</span><h2>Local commerce<br/>needs a stronger<br/><em>backbone.</em></h2><p>Behind every neighbourhood store is a supply network. VAZP aims to connect retailers and wholesalers, making it easier to discover suppliers, compare quotations and plan stock procurement.</p><a className="red-button" href="https://vazp.in/" target="_blank" rel="noreferrer">Explore the VAZP network <ArrowRight size={15}/></a></div>
+      <div className="wholesale-visual"><div className="supply-node node-retail"><Store size={20}/><b>Local retailer</b><small>Stock &amp; demand</small></div><div className="supply-line"><span></span><span></span><span></span></div><div className="supply-node node-wholesale"><Package size={20}/><b>Wholesaler</b><small>Supply &amp; quotations</small></div><p>Illustrative wholesale connection</p></div>
+    </section>
+
+    <section className="faq-section">
+      <div><span className="eyebrow red">A FEW THINGS TO KNOW</span><h2>Local commerce,<br/>made easier to understand.</h2></div>
+      <div className="faq-list">
+        <details><summary>What is VAZP?<span>+</span></summary><p>VAZP is a local-commerce platform concept that connects customers, neighbourhood retailers, delivery partners and wholesalers in one ecosystem.</p></details>
+        <details><summary>Who can use VAZP?<span>+</span></summary><p>VAZP is designed for people who shop locally, independent retailers, delivery partners and wholesalers who supply local stores.</p></details>
+        <details><summary>What can customers do on VAZP?<span>+</span></summary><p>The customer experience is designed around discovering nearby shops, browsing products, placing local orders and following delivery progress. Availability depends on the current launch and service area.</p></details>
+        <details><summary>What tools are planned for retailers?<span>+</span></summary><p>The retailer experience is planned to include product and inventory management, order handling, billing, invoicing, sales insights and wholesale procurement support.</p></details>
+        <details><summary>Is VAZP available everywhere in Kerala?<span>+</span></summary><p>Service availability and launch locations should be confirmed through VAZP's official updates. The Kerala illustration on this page is a brand visual, not a live coverage map.</p></details>
+      </div>
+    </section>
+\n    <section className="journey-band" id="journey">
       <div className="kerala-block"><KeralaMap/><div className="kerala-copy"><span className="eyebrow red">ROOTED IN OUR HOME</span><h2>Across<br/><em>Kerala</em></h2><p>From busy cities to quiet towns.<br/>VAZP is built around local life.</p><a href="#about">Explore the idea <ArrowRight size={14}/></a></div></div>
       <div className="order-block"><span className="eyebrow red">ORDER JOURNEY</span><h2>{stages[stage].title}</h2><p>{stages[stage].copy}</p><div className="order-track">{stages.map(({label,time,Icon},i)=><button key={label} className={i<=stage?"track-step done":"track-step"} onClick={()=>setStage(i)} aria-label={label}><span className="track-icon"><Icon size={20}/></span><b>{label}</b><small>{time}</small></button>)}</div><a href="https://vazp.in/" target="_blank" rel="noreferrer" className="track-link">Discover VAZP <ArrowRight size={14}/></a></div>
     </section>
