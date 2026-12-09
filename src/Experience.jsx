@@ -99,10 +99,10 @@ export default function AppShowcase() {
     <div className="vx-role-switch">{tabs.map(([name,Icon])=><button key={name} className={active===name?"active":""} aria-pressed={active===name} onClick={()=>setActive(name)}><Icon size={16}/>{name}</button>)}</div>
     <div className="vx-phone-stage">
       <div className="vx-side-note left"><span>01</span><b>Discover & order</b><small>One cart across multiple local shops.</small></div>
-      <div className="vx-phones">
-        <div className={active==="Customer"?"vx-phone-active":"vx-phone-muted"}><CustomerPhone/></div>
-        <div className={active==="Delivery partner"?"vx-phone-active":"vx-phone-muted"}><DeliveryPhone/></div>
-        <div className={active==="Shop partner"?"vx-phone-active":"vx-phone-muted"}><ShopPhone/></div>
+      <div className="vx-phones" key={active}>
+        {active==="Customer" && <CustomerPhone/>}
+        {active==="Delivery partner" && <DeliveryPhone/>}
+        {active==="Shop partner" && <ShopPhone/>}
       </div>
       <div className="vx-side-note right"><span>02 / 03</span><b>Fulfil together</b><small>Shop preparation and delivery progress stay connected.</small></div>
     </div>
