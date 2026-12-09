@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "motion/react";
-import { ArrowRight, ArrowUpRight, ShoppingBag, Store, Bike, Package, Check, Play, MapPin, Menu, X, Instagram, Youtube, Linkedin } from "lucide-react";
+import { ArrowRight, ArrowUpRight, ShoppingBag, Store, Bike, Package, Check, Play, MapPin, Menu, X } from "lucide-react";
 
 const roles = [
   { title: "Customers", copy: "Discover and order from nearby shops", Icon: ShoppingBag, image: "https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=700&q=85" },
@@ -64,7 +64,7 @@ function App() {
       <div className="closing-photo photo-two"><img src="https://images.unsplash.com/photo-1609766857041-ed402ea8069a?auto=format&fit=crop&w=900&q=85" alt="Traditional Kerala architecture"/></div>
       <div className="closing-red"><strong>VAZP</strong><span>Local. Together.</span></div>
     </section>
-    <footer className="footer"><a className="footer-logo" href="#top">VAZP</a><span>About</span><span>Careers</span><span>Help</span><a href="https://vazp.in/" target="_blank" rel="noreferrer">Contact</a><div className="socials"><a href="https://instagram.com/" aria-label="Instagram"><Instagram/></a><a href="https://youtube.com/" aria-label="YouTube"><Youtube/></a><a href="https://linkedin.com/" aria-label="LinkedIn"><Linkedin/></a></div></footer>
+    <footer className="footer"><a className="footer-logo" href="#top">VAZP</a><span>About</span><span>Careers</span><span>Help</span><a href="https://vazp.in/" target="_blank" rel="noreferrer">Contact</a><div className="socials"><a href="https://instagram.com/" aria-label="Instagram">IG</a><a href="https://youtube.com/" aria-label="YouTube">YT</a><a href="https://linkedin.com/" aria-label="LinkedIn">in</a></div></footer>
   </main>;
 }
 export default App;
