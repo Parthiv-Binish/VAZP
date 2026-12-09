@@ -55,3 +55,55 @@
 .role-image img,.hero-visual img,.closing-photo img{transition:transform .7s cubic-bezier(.2,.7,.2,1)}
 .role-card:hover .role-image img{transform:scale(1.055)}
 @media(prefers-reduced-motion:reduce){.role-image img,.hero-visual img,.closing-photo img{transition:none}}
+
+
+/* 2026 visual and responsive refinement */
+.hero-visual img{filter:saturate(1.08) contrast(1.02)}
+.hero-stamp{position:absolute;z-index:2;left:34%;bottom:8%;width:94px;height:94px;border-radius:50%;background:#f2c94c;color:#171717;display:grid;place-content:center;text-align:center;font:800 10px/1.15 var(--display);letter-spacing:.5px;transform:rotate(-12deg);box-shadow:0 8px 24px #0002}
+.role-image img{filter:saturate(1.08)}
+.kerala-block{grid-template-columns:minmax(130px,190px) 1fr;gap:26px}
+.map-wrap{position:relative;display:grid;place-items:center;min-height:205px}
+.kerala-map-art{position:relative;width:100%;height:205px;display:grid;place-items:center}
+.kerala-map-art img{height:100%;width:100%;object-fit:contain;filter:brightness(0) invert(1);opacity:.94}
+.map-pin{position:absolute;color:#ef3b45;filter:drop-shadow(0 2px 4px #0007)}
+.pin-north{top:19%;right:31%}.pin-central{top:47%;left:47%}.pin-south{bottom:13%;left:40%}
+.map-caption{position:absolute;bottom:0;left:0;right:0;text-align:center;font-size:8px;letter-spacing:1.4px;color:#ffffffa8;font-weight:800}
+.kerala-copy h2{font-size:clamp(32px,3.2vw,44px)}
+.kerala-copy h2 em{font-size:1.22em}
+.journey-band{background-image:linear-gradient(105deg,#171717f2,#171717dc),url('https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=1800&q=85')}
+.closing-photo img{filter:saturate(1.12)}
+@media(max-width:620px){
+  .role-flow{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .role-flow .flow-arrow{display:none}
+  .role-card{height:196px;border-radius:9px}
+  .role-image{height:112px}
+  .hero-visual{min-height:270px}
+  .hero-stamp{left:auto;right:7%;bottom:8%;width:82px;height:82px;font-size:9px}
+  .journey-band{padding:28px 6% 72px;gap:26px}
+  .kerala-block{grid-template-columns:minmax(108px,.8fr) 1.2fr;gap:15px;padding-bottom:24px}
+  .map-wrap,.kerala-map-art{min-height:190px;height:190px}
+  .kerala-map-art img{height:180px}
+  .map-caption{font-size:7px;letter-spacing:1px}
+  .kerala-copy h2{font-size:30px}
+  .kerala-copy h2 em{font-size:39px}
+  .kerala-copy p{font-size:10px}
+  .order-block{min-height:175px}
+  .order-track{gap:4px}
+  .track-step{width:33.333%;min-width:0}
+  .track-step b{font-size:10px}
+  .track-step small{font-size:8px}
+  .track-icon{width:39px;height:39px}
+  .track-link{bottom:-42px}
+  .footer{row-gap:12px}
+}
+@media(max-width:380px){
+  .hero h1{font-size:56px}
+  .hero-buttons{gap:14px}
+  .watch-link{font-size:9px}
+  .role-card{height:188px}
+  .role-card h3{font-size:11px}
+  .kerala-block{grid-template-columns:100px 1fr;gap:12px}
+  .kerala-copy h2{font-size:27px}
+  .kerala-copy h2 em{font-size:35px}
+  .audience-grid h3{font-size:16px}
+}
