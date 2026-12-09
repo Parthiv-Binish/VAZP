@@ -31,7 +31,7 @@
 .wholesale-copy h2{font:800 clamp(38px,4.6vw,60px)/.94 var(--display);letter-spacing:-.07em;margin:17px 0}
 .wholesale-copy h2 em{font-style:normal;color:#f04a52}
 .wholesale-copy>p{font-size:13px;line-height:1.75;color:#d4d0cb;max-width:450px;margin:0 0 23px}
-.wholesale-visual{min-height:300px;position:relative;display:flex;align-items:center;justify-content:space-around;border:1px solid #ffffff32;background:radial-gradient(ellipse at center,#3a3030 0,transparent 68%)}
+.wholesale-visual{min-height:300px;position:relative;display:flex;align-items:center;justify-content:space-around;border:1px solid #ffffff32;background:linear-gradient(90deg,#171717d9,#171717a8),url('https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1400&q=85') center/cover}
 .supply-node{width:150px;height:130px;border:1px solid #ffffff45;background:#242424;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;position:relative;z-index:1}
 .supply-node svg{color:#f04a52}
 .supply-node b{font-size:13px}
@@ -50,3 +50,8 @@
 .faq-list details p{font-size:12px;line-height:1.7;color:#5d5851;max-width:600px;margin:13px 28px 2px 0}
 @media(max-width:850px){.story-section,.faq-section{padding:58px 6%;gap:35px}.audience-section,.wholesale-section{padding:58px 6%}.audience-grid{grid-template-columns:repeat(2,1fr)}.audience-grid article:nth-child(2){border-right:0;margin-right:0}.audience-grid article:nth-child(3){border-top:1px solid #d9d2c9}.audience-grid article:nth-child(4){border-top:1px solid #d9d2c9}}
 @media(max-width:620px){.story-section,.faq-section,.wholesale-section{grid-template-columns:1fr;padding:48px 6%;gap:22px}.story-heading h2,.audience-heading h2{font-size:34px}.story-body{padding-top:0}.story-body p{font-size:13px}.audience-section{padding:48px 6%}.audience-heading{display:block;margin-bottom:22px}.audience-grid article{min-height:245px;padding:18px 12px 18px 0;margin-right:12px}.audience-grid article:nth-child(2){padding-left:12px}.audience-grid article:nth-child(4){padding-left:12px}.audience-grid h3{font-size:18px;margin-top:16px}.audience-grid p{font-size:11px}.wholesale-visual{min-height:240px}.supply-node{width:125px;height:115px}.faq-section h2{font-size:34px}}
+
+/* Remote photography: keep image crops intentional and add a restrained hover response. */
+.role-image img,.hero-visual img,.closing-photo img{transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.role-card:hover .role-image img{transform:scale(1.055)}
+@media(prefers-reduced-motion:reduce){.role-image img,.hero-visual img,.closing-photo img{transition:none}}
