@@ -5,6 +5,7 @@ import {
   Search, MapPin, Check, ChevronDown, MoveUpRight
 } from "lucide-react";
 import keralaDistricts from "./assets/kerala-districts.svg";
+import AppShowcase from "./Experience.jsx";
 
 const audience = [
   {
@@ -271,6 +272,7 @@ export default function App() {
       <Hero/>
       <NetworkSection/>
       <HowItWorks/>
+      <AppShowcase/>
       <AudienceSection/>
       <WholesaleSection/>
       <CoverageSection/>
