@@ -13,7 +13,7 @@ const audience = [
     title: "The shops you need, closer than you think.",
     copy: "Find neighbourhood stores, explore what they offer and place local orders from one convenient experience.",
     Icon: ShoppingBag,
-    image: "https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1100&q=85",
+    image: "https://images.pexels.com/photos/32877184/pexels-photo-32877184.jpeg?auto=compress&cs=tinysrgb&w=1100",
     imageAlt: "Fresh produce arranged at a neighbourhood grocery shop"
   },
   {
@@ -21,7 +21,7 @@ const audience = [
     title: "Bring everyday shopkeeping into one place.",
     copy: "A planned set of tools for products, inventory, orders, billing and a clearer view of day-to-day retail.",
     Icon: Store,
-    image: "https://images.unsplash.com/photo-1604719312566-8912e9c8a213?auto=format&fit=crop&w=1100&q=85",
+    image: "https://images.pexels.com/photos/35704478/pexels-photo-35704478.jpeg?auto=compress&cs=tinysrgb&w=1100",
     imageAlt: "Shelves inside a local retail store"
   },
   {
@@ -29,7 +29,7 @@ const audience = [
     title: "Make neighbourhood journeys count.",
     copy: "Connect with local delivery requests, navigate familiar streets and keep work details together.",
     Icon: Bike,
-    image: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=1100&q=85",
+    image: "https://images.pexels.com/photos/7363061/pexels-photo-7363061.jpeg?auto=compress&cs=tinysrgb&w=1100",
     imageAlt: "Delivery rider travelling through a city street"
   },
   {
@@ -37,7 +37,7 @@ const audience = [
     title: "Connect local retailers with the supply behind them.",
     copy: "Help shops discover suppliers, request quotations and plan replenishment through a connected wholesale network.",
     Icon: Package,
-    image: "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1100&q=85",
+    image: "https://images.pexels.com/photos/32851822/pexels-photo-32851822.jpeg?auto=compress&cs=tinysrgb&w=1100",
     imageAlt: "Organised wholesale warehouse inventory"
   }
 ];
@@ -106,7 +106,7 @@ function Hero() {
         </Reveal>
         <Reveal className="hero-art" delay={0.12}>
           <div className="hero-photo">
-            <img src="https://images.unsplash.com/photo-1604719312566-8912e9c8a213?auto=format&fit=crop&w=1500&q=90" alt="A neighbourhood grocery shop with well-stocked shelves" fetchPriority="high"/>
+            <img src="https://images.pexels.com/photos/38873001/pexels-photo-38873001.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="A traditional neighbourhood shop in Thiruvananthapuram, Kerala" fetchPriority="high"/>
           </div>
           <div className="hero-image-caption"><span>LOCAL STORES</span><span>LOCAL CONNECTIONS</span></div>
           <div className="discovery-note">
